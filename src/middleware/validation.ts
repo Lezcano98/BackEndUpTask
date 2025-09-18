@@ -1,0 +1,12 @@
+import type { Request, Response, NextFunction } from "express";
+import { validationResult } from "express-validator";
+
+export const handleInputErrors = (req: Request, res: Response, next: NextFunction) => {
+
+    let errros = validationResult(req);
+    if (!errros.isEmpty()) {
+        return res.status(400).json({ errros: errros.array() });
+
+    }
+    next();
+}
